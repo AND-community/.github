@@ -68,7 +68,6 @@ altı dildedir: Türkçe, English, Deutsch, Español, Français, Русский.
 |---|---|
 | [**AND**](https://github.com/AND-community/AND) | Uygulamanın kendisi; ayrıca Forum, Yönetici Paneli, Özel Chat, Site ve Örnek eklentileri ile VS Code uzantısı (`and-vscode`) |
 | [**DeltaX**](https://github.com/AND-community/DeltaX) | Kendi sürüm kontrol sistemiyle özel gruplar; üyeler arasında uçtan uca şifreli senkron |
-| [**Pembis**](https://github.com/AND-community/Pembis) | AND'ı pembeye boyayan tema eklentisi |
 | [**and-arama-motoru**](https://github.com/AND-community/and-arama-motoru) | AND Arama Motoru: ağdaki içeriği indeksleyip terminalden aratan, bağımsız ve salt-okunur bir eş |
 | [**and-community.github.io**](https://github.com/AND-community/and-community.github.io) | [and-community.github.io](https://and-community.github.io/tr/) adresindeki İngilizce ve Türkçe web sitesi |
 | [ozel_chat](https://github.com/AND-community/ozel_chat) | *Arşivlendi.* Özel Chat artık AND deposunun içinde (`Eklentiler/ozel_chat`) |
