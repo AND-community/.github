@@ -11,9 +11,9 @@
 
 **Pseudonymous · Decentralized · Lightly moderated**
 
-*Ed25519 identity · libp2p network · desktop app and terminal*
+*Ed25519 identity · libp2p network · desktop, Android and terminal*
 
-[**and-community.vercel.app**](https://and-community.vercel.app/)
+[**and-community.vercel.app**](https://and-community.vercel.app/) · [**Download Android APK**](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
 
 Instagram: [**@andcomunity.en**](https://www.instagram.com/andcomunity.en/) · [@andcomunity.tr](https://www.instagram.com/andcomunity.tr/) (Turkish)
 
@@ -23,7 +23,8 @@ Instagram: [**@andcomunity.en**](https://www.instagram.com/andcomunity.en/) · [
 
 ![Go](https://img.shields.io/badge/Go-1.26.4%2B-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![libp2p](https://img.shields.io/badge/network-libp2p-7B2FBE?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-555555?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-555555?style=flat-square)
+[![Android APK](https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-22863a?style=flat-square)
 ![Status](https://img.shields.io/badge/status-active%20development-orange?style=flat-square)
 
@@ -53,6 +54,8 @@ available in six languages: Turkish, English, German, Spanish, French and Russia
 |---|---|
 | **No servers** | Peer discovery through the libp2p DHT and mDNS; no central infrastructure to rely on |
 | **Desktop app** | The default interface: AND's own window (WebView2 on Windows, the default browser on Linux and macOS) with a sidebar, Ctrl+K quick access and the plugins inside it. `and --terminal` opens the full-screen terminal interface |
+| **Android app** | Native Android app (Android 8.0+) embedding the full Go libp2p node, SQLite store and built-in Forum, Özel Chat and Site plugins via `gomobile`, with a foreground service and mobile-responsive UI |
+| **Native notifications** | Desktop (Windows, Linux, macOS) and Android system notifications with source grouping, mute / Do Not Disturb controls and a plugin notification API (`notify`) |
 | **Key-based identity** | 128-bit entropy (equivalent to a 12-word BIP-39 mnemonic) → Ed25519 key pair, stored encrypted with your password on your own device |
 | **Signed forum** | Topics in 34 categories, published as signed GossipSub messages; every node verifies and stores them. Topics delete themselves after 5 days |
 | **Public chat** | A signed P2P chat channel with rate limits and history sync |
@@ -97,6 +100,17 @@ go build -o Eklentiler/ozel_chat/and-plugin-ozel_chat ./Eklentiler/ozel_chat
 
 On Windows add `.exe` to the binary names. The full instructions — all plugins, ldflags, the
 founder key — are in the [AND README](https://github.com/AND-community/AND#installation).
+
+### Android
+
+Download the latest APK directly (Android 8.0+, `arm64-v8a` & `armeabi-v7a`):
+
+- **Direct download:** [**AND-android.apk**](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
+- **Release & SHA-256:** [android-latest](https://github.com/AND-community/AND/releases/tag/android-latest)
+
+Open `AND-android.apk` on your phone, allow installing from unknown sources if prompted, and grant
+notification permission on first launch. To build the APK from source, see
+[mobile/README.md](https://github.com/AND-community/AND/blob/main/mobile/README.md).
 
 ---
 
@@ -178,6 +192,7 @@ To report a vulnerability, follow [SECURITY.md](https://github.com/AND-community
 |---|---|
 | P2P network | `go-libp2p` — DHT (`go-libp2p-kad-dht`), mDNS, GossipSub (`go-libp2p-pubsub`), streams |
 | Desktop | A WebView2 window through `wailsapp/go-webview2` on Windows (the default browser elsewhere), served by a local Go HTTP server; `xterm.js` for terminal plugins |
+| Android | `gomobile` (`andmobile.aar` for `arm64-v8a` & `armeabi-v7a`), Kotlin foreground service, Android WebView and native notification channels |
 | TUI | `bubbletea` + `lipgloss` + `bubbles` |
 | Local store | `modernc.org/sqlite` (pure Go, no CGO) |
 | Identity | Ed25519 (Go standard library) + `tyler-smith/go-bip39` |

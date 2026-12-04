@@ -11,9 +11,9 @@
 
 **Takma Adlı · Merkezi Olmayan · Yarı Sansürsüz**
 
-*Ed25519 kimlik · libp2p ağ · masaüstü uygulaması ve terminal*
+*Ed25519 kimlik · libp2p ağ · masaüstü, Android ve terminal*
 
-[**and-community.vercel.app**](https://and-community.vercel.app/tr/)
+[**and-community.vercel.app**](https://and-community.vercel.app/tr/) · [**Android APK İndir**](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
 
 Instagram: [**@andcomunity.tr**](https://www.instagram.com/andcomunity.tr/) · [@andcomunity.en](https://www.instagram.com/andcomunity.en/) (İngilizce)
 
@@ -23,7 +23,8 @@ Instagram: [**@andcomunity.tr**](https://www.instagram.com/andcomunity.tr/) · [
 
 ![Go](https://img.shields.io/badge/Go-1.26.4%2B-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![libp2p](https://img.shields.io/badge/a%C4%9F-libp2p-7B2FBE?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-555555?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-555555?style=flat-square)
+[![Android APK](https://img.shields.io/badge/Android-APK%20%C4%B0ndir-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
 ![Lisans](https://img.shields.io/badge/lisans-AGPL--3.0-22863a?style=flat-square)
 ![Durum](https://img.shields.io/badge/durum-aktif%20geli%C5%9Ftirme-orange?style=flat-square)
 
@@ -53,6 +54,8 @@ altı dildedir: Türkçe, English, Deutsch, Español, Français, Русский.
 |---|---|
 | **Sıfır sunucu** | libp2p DHT + mDNS ile eş keşfi; herhangi bir merkezi altyapıya bağımlılık yok |
 | **Masaüstü uygulaması** | Varsayılan arayüz: AND'ın kendi penceresi (Windows'ta WebView2, Linux ve macOS'ta varsayılan tarayıcı); kenar çubuğu, Ctrl+K hızlı erişim ve eklentiler içinde. `and --terminal` tam ekran terminal arayüzünü açar |
+| **Android uygulaması** | `gomobile` ile Go libp2p düğümünü, SQLite deposunu ve gömülü Forum, Özel Chat, Site eklentilerini doğrudan telefon içinde çalıştıran yerel Android uygulaması (Android 8.0+), ön plan servisi ve mobil arayüz |
+| **Yerel bildirimler** | Windows, Linux, macOS ve Android sistem bildirimleri; kaynak bazlı gruplama, sessize alma / Rahatsız Etme modu ve eklentiler için bildirim API'si (`notify`) |
 | **Anahtar tabanlı kimlik** | 128 bit entropi (12 kelimelik BIP-39 anımsatıcısına eşdeğer) → Ed25519 anahtar çifti; kendi cihazında parolanla şifreli saklanır |
 | **İmzalı forum** | 34 kategoride konular, imzalı GossipSub mesajı olarak yayınlanır; her düğüm doğrulayıp saklar. Konular 5 gün sonra kendiliğinden silinir |
 | **Genel sohbet** | Hız sınırlı, geçmişi senkronlanan, imzalı bir P2P sohbet kanalı |
@@ -97,6 +100,17 @@ go build -o Eklentiler/ozel_chat/and-plugin-ozel_chat ./Eklentiler/ozel_chat
 
 Windows'ta binary adlarına `.exe` ekle. Bütün eklentiler, ldflags ve kurucu anahtarı dahil tam
 anlatım [AND README'sinde](https://github.com/AND-community/AND/blob/main/README.tr.md#kurulum).
+
+### Android
+
+En güncel APK'yı doğrudan indir (Android 8.0+, `arm64-v8a` ve `armeabi-v7a`):
+
+- **Doğrudan indirme:** [**AND-android.apk**](https://github.com/AND-community/AND/releases/download/android-latest/AND-android.apk)
+- **Sürüm sayfası ve SHA-256:** [android-latest](https://github.com/AND-community/AND/releases/tag/android-latest)
+
+`AND-android.apk` dosyasını telefonunda aç, sorulursa *"Bilinmeyen uygulamalara izin ver"* seçeneğini
+onayla ve ilk açılışta bildirim iznini ver. Kaynaktan derlemek için
+[mobile/README.tr.md](https://github.com/AND-community/AND/blob/main/mobile/README.tr.md) dosyasına bak.
 
 ---
 
@@ -179,6 +193,7 @@ izle — lütfen herkese açık issue açma.
 |---|---|
 | P2P ağ | `go-libp2p` — DHT (`go-libp2p-kad-dht`), mDNS, GossipSub (`go-libp2p-pubsub`), akışlar |
 | Masaüstü | Windows'ta `wailsapp/go-webview2` ile WebView2 penceresi (öteki sistemlerde varsayılan tarayıcı), yerel bir Go HTTP sunucusu; terminal eklentileri için `xterm.js` |
+| Android | `gomobile` (`arm64-v8a` ve `armeabi-v7a` için `andmobile.aar`), Kotlin ön plan servisi, Android WebView ve yerel bildirim kanalları |
 | TUI | `bubbletea` + `lipgloss` + `bubbles` |
 | Yerel depo | `modernc.org/sqlite` (saf Go, CGO gerekmez) |
 | Kimlik | Ed25519 (Go standart kütüphanesi) + `tyler-smith/go-bip39` |
