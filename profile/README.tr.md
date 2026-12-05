@@ -42,7 +42,7 @@ anahtar çifti — üretir ve sana bir kez 32 karakterlik bir **kurtarma kodu** 
 senin kimliğindir: onunla kimliğini başka bir bilgisayarda ya da parolanı unuttuğunda geri
 getirirsin; kaybedersen geri yolu yok.
 
-Her düğüm hem istemci hem sunucudur. Konular, yanıtlar ve sohbet mesajları imzalanıp libp2p
+Her düğüm hem istemci hem sunucudur. Forum konuları ve yanıtları imzalanıp libp2p
 GossipSub üzerinden yayılır; her düğüm kendi kopyasını yerel bir SQLite veritabanında tutar. Arayüz
 altı dildedir: Türkçe, English, Deutsch, Español, Français, Русский.
 
@@ -53,13 +53,12 @@ altı dildedir: Türkçe, English, Deutsch, Español, Français, Русский.
 | Özellik | Açıklama |
 |---|---|
 | **Sıfır sunucu** | libp2p DHT + mDNS ile eş keşfi; herhangi bir merkezi altyapıya bağımlılık yok |
-| **Masaüstü uygulaması** | Varsayılan arayüz: AND'ın kendi penceresi (Windows'ta WebView2, Linux ve macOS'ta varsayılan tarayıcı); kenar çubuğu, Ctrl+K hızlı erişim ve eklentiler içinde. `and --terminal` tam ekran terminal arayüzünü açar |
-| **Android uygulaması** | `gomobile` ile Go libp2p düğümünü, SQLite deposunu ve gömülü Forum, Özel Chat, Site eklentilerini doğrudan telefon içinde çalıştıran yerel Android uygulaması (Android 8.0+), ön plan servisi ve mobil arayüz |
+| **Masaüstü uygulaması** | Varsayılan arayüz: AND'ın kendi penceresi (Windows'ta sistem tepsisinde arka planda çalışma destekli WebView2, Linux ve macOS'ta varsayılan tarayıcı); yerleşik Forum, kenar çubuğu, Ctrl+K hızlı erişim ve eklentiler içinde. `and --terminal` tam ekran terminal arayüzünü açar |
+| **Android uygulaması** | `gomobile` ile Go libp2p düğümünü, SQLite deposunu ve yerleşik Forum'u doğrudan telefon içinde çalıştıran yerel Android uygulaması (Android 8.0+), ön plan servisi ve mobil arayüz |
 | **Yerel bildirimler** | Windows, Linux, macOS ve Android sistem bildirimleri; kaynak bazlı gruplama, sessize alma / Rahatsız Etme modu ve eklentiler için bildirim API'si (`notify`) |
 | **Anahtar tabanlı kimlik** | 128 bit entropi (12 kelimelik BIP-39 anımsatıcısına eşdeğer) → Ed25519 anahtar çifti; kendi cihazında parolanla şifreli saklanır |
-| **İmzalı forum** | 34 kategoride konular, imzalı GossipSub mesajı olarak yayınlanır; her düğüm doğrulayıp saklar. Konular 5 gün sonra kendiliğinden silinir |
-| **Genel sohbet** | Hız sınırlı, geçmişi senkronlanan, imzalı bir P2P sohbet kanalı |
-| **Özel mesaj ve dosya** | İki eş arasında doğrudan libp2p akışı; alıcının onayıyla, kaldığı yerden devam edebilen dosya aktarımı |
+| **Yerleşik imzalı forum** | Masaüstü, Android ve terminalde doğrudan AND'a gömülüdür — 34 kategori, konu açma, yanıtlar ve taslaklar, imzalı GossipSub mesajı olarak yayınlanır. Konular 5 gün sonra kendiliğinden silinir |
+| **Özel mesaj ve dosya** | İki eş arasında doğrudan libp2p akışı (Özel Chat eklentisiyle); alıcının onayıyla, kaldığı yerden devam edebilen dosya aktarımı |
 | **Kişisel site** | Her kullanıcı küçük, çok sayfalı bir site yayınlayabilir; forum gibi imzalı ve senkronlanır |
 | **Moderasyon** | Kurucu imzalı moderatör sertifikaları yayınlar; banlar (1 saatten kalıcıya), konuları erken silme ve denetim geçmişi |
 | **Eklentiler** | AND'la yerel bir HTTP API üzerinden konuşan bağımsız programlar; her birinin kendi anahtarı ve kullanıcının onayladığı izinleri vardır. Masaüstü uygulamasında kategorilere ayrılırlar; AND'la gelenler AND'ın penceresinin içinde çalışıp ekranlarını AND'ın kendi bileşenleriyle çizer, Windows'ta terminal eklentileri de pencerenin içinde çalışır. `and eklenti kur` ile kurulur, `and eklenti yeni` ile kendininkine başlarsın |
@@ -71,12 +70,12 @@ altı dildedir: Türkçe, English, Deutsch, Español, Français, Русский.
 
 | Depo | Ne |
 |---|---|
-| [**AND**](https://github.com/AND-community/AND) | Uygulamanın kendisi; ayrıca Forum, Yönetici Paneli, Özel Chat, Site ve Örnek eklentileri ile VS Code uzantısı (`and-vscode`) |
+| [**AND**](https://github.com/AND-community/AND) | Yerleşik Forum'lu ana uygulama (masaüstü, Android, terminal); ayrıca Yönetici Paneli, Özel Chat, Site ve Örnek eklentileri ile VS Code uzantısı (`and-vscode`) |
 | [**DeltaX**](https://github.com/AND-community/DeltaX) | Kendi sürüm kontrol sistemiyle özel gruplar; üyeler arasında uçtan uca şifreli senkron |
 | [**and-arama-motoru**](https://github.com/AND-community/and-arama-motoru) | AND Arama Motoru: ağdaki içeriği indeksleyip terminalden aratan, bağımsız ve salt-okunur bir eş |
 | [**and-community.github.io**](https://github.com/AND-community/and-community.github.io) | [and-community.vercel.app](https://and-community.vercel.app/tr/) adresindeki İngilizce ve Türkçe web sitesi |
 | [ozel_chat](https://github.com/AND-community/ozel_chat) | *Arşivlendi.* Özel Chat artık AND deposunun içinde (`Eklentiler/ozel_chat`) |
-| [konu_ac](https://github.com/AND-community/konu_ac) | *Arşivlendi.* Konu açma formu artık AND'ın Forum eklentisinin parçası (`Eklentiler/forum`) |
+| [konu_ac](https://github.com/AND-community/konu_ac) | *Arşivlendi.* Forum ve konu açma artık doğrudan AND'a gömülüdür |
 
 ---
 
@@ -90,9 +89,7 @@ git clone https://github.com/AND-community/AND.git
 cd AND
 go build -o and ./cmd/and
 
-# Eklentiler kendi klasörlerine, plugin.json'ın yanına derlenir;
-# forumu Forum eklentisi çizer
-go build -o Eklentiler/forum/and-plugin-forum ./Eklentiler/forum
+# Forum doğrudan AND'a gömülüdür; isteğe bağlı eklentiler kendi klasörlerine derlenir
 go build -o Eklentiler/ozel_chat/and-plugin-ozel_chat ./Eklentiler/ozel_chat
 
 ./and

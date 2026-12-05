@@ -42,7 +42,7 @@ identity — an Ed25519 key pair — and shows it once as a 32-character **recov
 your identity: with it you can restore your identity on another computer or if you forget your
 password; without it there is no way back.
 
-Every node is both a client and a server. Topics, replies and chat messages are signed and spread
+Every node is both a client and a server. Forum topics and replies are signed and spread
 over libp2p GossipSub; each node keeps its own copy in a local SQLite database. The interface is
 available in six languages: Turkish, English, German, Spanish, French and Russian.
 
@@ -53,13 +53,12 @@ available in six languages: Turkish, English, German, Spanish, French and Russia
 | Feature | Description |
 |---|---|
 | **No servers** | Peer discovery through the libp2p DHT and mDNS; no central infrastructure to rely on |
-| **Desktop app** | The default interface: AND's own window (WebView2 on Windows, the default browser on Linux and macOS) with a sidebar, Ctrl+K quick access and the plugins inside it. `and --terminal` opens the full-screen terminal interface |
-| **Android app** | Native Android app (Android 8.0+) embedding the full Go libp2p node, SQLite store and built-in Forum, Özel Chat and Site plugins via `gomobile`, with a foreground service and mobile-responsive UI |
+| **Desktop app** | The default interface: AND's own window (WebView2 on Windows with optional background system tray mode, the default browser on Linux and macOS) with built-in Forum, sidebar, Ctrl+K quick access and plugins inside. `and --terminal` opens the full-screen terminal interface |
+| **Android app** | Native Android app (Android 8.0+) embedding the full Go libp2p node, SQLite store and built-in Forum via `gomobile`, with a foreground service and mobile-responsive UI |
 | **Native notifications** | Desktop (Windows, Linux, macOS) and Android system notifications with source grouping, mute / Do Not Disturb controls and a plugin notification API (`notify`) |
 | **Key-based identity** | 128-bit entropy (equivalent to a 12-word BIP-39 mnemonic) → Ed25519 key pair, stored encrypted with your password on your own device |
-| **Signed forum** | Topics in 34 categories, published as signed GossipSub messages; every node verifies and stores them. Topics delete themselves after 5 days |
-| **Public chat** | A signed P2P chat channel with rate limits and history sync |
-| **Private messages and files** | Direct libp2p streams between the two peers; resumable file transfer that the recipient has to approve |
+| **Built-in signed forum** | Embedded directly in AND on desktop, Android and terminal — 34 categories, topic creation, replies and drafts, published as signed GossipSub messages. Topics delete themselves after 5 days |
+| **Private messages and files** | Direct libp2p streams between the two peers (via the Özel Chat plugin); resumable file transfer that the recipient has to approve |
 | **Personal sites** | Every user can publish a small multi-page site, signed and synced like the forum |
 | **Moderation** | The founder issues signed moderator certificates; bans (1 hour to permanent), early topic deletion and an audit history |
 | **Plugins** | Standalone programs that talk to AND over a local HTTP API, each with its own key and the permissions the user approved. In the desktop app they are grouped by category; the bundled ones run inside AND's window and draw their screens with AND's own components, and on Windows terminal plugins run inside the window too. Install with `and plugin install`, start your own with `and plugin new` |
@@ -71,12 +70,12 @@ available in six languages: Turkish, English, German, Spanish, French and Russia
 
 | Repository | What it is |
 |---|---|
-| [**AND**](https://github.com/AND-community/AND) | The application itself, plus the Forum, Admin Panel, Özel Chat (private chat), Site and Example plugins and the VS Code extension (`and-vscode`) |
+| [**AND**](https://github.com/AND-community/AND) | The application itself with built-in Forum (desktop, Android, terminal), plus Admin Panel, Özel Chat (private chat), Site and Example plugins and the VS Code extension (`and-vscode`) |
 | [**DeltaX**](https://github.com/AND-community/DeltaX) | Private groups with their own version control system, synced end-to-end encrypted between the members |
 | [**and-arama-motoru**](https://github.com/AND-community/and-arama-motoru) | The AND Search Engine: an independent, read-only peer that indexes the network's content and searches it from the terminal |
 | [**and-community.github.io**](https://github.com/AND-community/and-community.github.io) | The website at [and-community.vercel.app](https://and-community.vercel.app/), in English and Turkish |
 | [ozel_chat](https://github.com/AND-community/ozel_chat) | *Archived.* Özel Chat now lives in the AND repository (`Eklentiler/ozel_chat`) |
-| [konu_ac](https://github.com/AND-community/konu_ac) | *Archived.* The new-topic form is now part of AND's Forum plugin (`Eklentiler/forum`) |
+| [konu_ac](https://github.com/AND-community/konu_ac) | *Archived.* Forum and topic creation are now built directly into AND |
 
 ---
 
@@ -90,9 +89,7 @@ git clone https://github.com/AND-community/AND.git
 cd AND
 go build -o and ./cmd/and
 
-# Plugins are built into their own folders next to their plugin.json;
-# the Forum plugin draws the forum
-go build -o Eklentiler/forum/and-plugin-forum ./Eklentiler/forum
+# Forum is built directly into AND; optional plugins are built into their own folders
 go build -o Eklentiler/ozel_chat/and-plugin-ozel_chat ./Eklentiler/ozel_chat
 
 ./and
